@@ -23,6 +23,7 @@ const Icon = ({ name, size = 20 }) => {
     settings: <><circle cx="12" cy="12" r="3" /><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.8 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.8-1l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.8-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.8 1l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z" /></>,
     help: <><circle cx="12" cy="12" r="9" /><path d="M9.6 9a2.5 2.5 0 1 1 4.4 1.6c-1.2 1.3-2 1.5-2 3M12 17h.01" /></>,
     feedback: <><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8 8 0 0 1-3-.6L4 20l1.5-4A7 7 0 0 1 4 11.5 7.5 7.5 0 0 1 12 4a7.5 7.5 0 0 1 8 7.5Z" /><path d="M8 11h8M8 14h5" /></>,
+    share: <><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 10.6 6.8-4.1M8.6 13.4l6.8 4.1" /></>,
     dots: <><circle cx="5" cy="12" r="1" fill="currentColor" stroke="none" /><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none" /><circle cx="19" cy="12" r="1" fill="currentColor" stroke="none" /></>,
     close: <><path d="m6 6 12 12M18 6 6 18" /></>,
   }
@@ -42,15 +43,22 @@ const videos = [
   { id: 6, title: 'Atardecer en la costa: un corto cinematográfico', channel: 'Frame & Mar', views: '3.2 M vistas', time: 'hace 2 semanas', duration: '06:24', category: 'Cine', image: `${import.meta.env.BASE_URL}thumbnails/6.svg`, avatar: 'FM' },
   { id: 7, title: 'Reimaginar la cocina urbana con objetos cotidianos', channel: 'Forma Casa', views: '521 mil vistas', time: 'hace 1 semana', duration: '20:17', category: 'Diseño', image: `${import.meta.env.BASE_URL}thumbnails/7.svg`, avatar: 'FC' },
   { id: 8, title: 'El sonido de la ciudad antes del amanecer', channel: 'Noche Sonora', views: '1.8 M vistas', time: 'hace 6 días', duration: '31:06', category: 'Música', image: `${import.meta.env.BASE_URL}thumbnails/8.svg`, avatar: 'NS' },
+  { id: 9, title: 'Video de Herios #1', channel: 'Herios', views: 'Video de YouTube', time: 'Compartido contigo', duration: 'YouTube', category: 'Herios', image: `${import.meta.env.BASE_URL}thumbnails/9.svg`, avatar: 'HE', videoId: 'YBUaPunaxRM' },
+  { id: 10, title: 'Video de Herios #2', channel: 'Herios', views: 'Video de YouTube', time: 'Compartido contigo', duration: 'YouTube', category: 'Herios', image: `${import.meta.env.BASE_URL}thumbnails/10.svg`, avatar: 'HE', videoId: 'J9pAU3Ek0Dc' },
+  { id: 11, title: 'Video de Herios #3', channel: 'Herios', views: 'Video de YouTube', time: 'Compartido contigo', duration: 'YouTube', category: 'Herios', image: `${import.meta.env.BASE_URL}thumbnails/11.svg`, avatar: 'HE', videoId: '8zDMWTMwM6A' },
+  { id: 12, title: 'Video de MrBeast #1', channel: 'MrBeast', views: 'Video de YouTube', time: 'Compartido contigo', duration: 'YouTube', category: 'MrBeast', image: `${import.meta.env.BASE_URL}thumbnails/12.svg`, avatar: 'MB', videoId: '6C-xmYnZ_Rc' },
+  { id: 13, title: 'Video de MrBeast #2', channel: 'MrBeast', views: 'Video de YouTube', time: 'Compartido contigo', duration: 'YouTube', category: 'MrBeast', image: `${import.meta.env.BASE_URL}thumbnails/13.svg`, avatar: 'MB', videoId: 'q6fgVVmdpgY' },
+  { id: 14, title: 'Video de MrBeast #3', channel: 'MrBeast', views: 'Video de YouTube', time: 'Compartido contigo', duration: 'YouTube', category: 'MrBeast', image: `${import.meta.env.BASE_URL}thumbnails/14.svg`, avatar: 'MB', videoId: 'hUYP14z7zOQ' },
 ]
 
-const categories = ['Todos', 'Diseño', 'Viajes', 'Cocina', 'Cine', 'Música', 'Creatividad', 'Libros', 'Documentales']
+const categories = ['Todos', 'Herios', 'MrBeast', 'Diseño', 'Viajes', 'Cocina', 'Cine', 'Música', 'Creatividad', 'Libros', 'Documentales']
 
 function App() {
   const [activeCategory, setActiveCategory] = useState('Todos')
   const [search, setSearch] = useState('')
   const [selected, setSelected] = useState(null)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
+  const [shareNotice, setShareNotice] = useState('')
 
   const filteredVideos = useMemo(() => {
     return videos.filter((video) => {
@@ -61,6 +69,24 @@ function App() {
   }, [activeCategory, search])
 
   const openVideo = (video) => setSelected(video)
+  const shareVideo = async (video) => {
+    const url = video.videoId
+      ? `https://youtu.be/${video.videoId}`
+      : `https://www.youtube.com/results?search_query=${encodeURIComponent(`${video.channel} ${video.title}`)}`
+
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: video.title, text: `Mira este video de ${video.channel}`, url })
+      } else if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url)
+        setShareNotice('Enlace copiado')
+      } else {
+        window.prompt('Copia el enlace para compartir', url)
+      }
+    } catch (error) {
+      if (error?.name !== 'AbortError') setShareNotice('No se pudo compartir. Inténtalo de nuevo.')
+    }
+  }
 
   return (
     <div className="app">
@@ -163,7 +189,9 @@ function App() {
                     <p>{video.channel}</p>
                     <p>{video.views} · {video.time}</p>
                   </div>
-                  <button className="card-menu" aria-label="Más opciones"><Icon name="dots" size={18} /></button>
+                  <button className="card-share" onClick={() => shareVideo(video)} aria-label={`Compartir ${video.title}`} title="Compartir">
+                    <Icon name="share" size={18} />
+                  </button>
                 </div>
               </article>
             ))}
@@ -182,22 +210,41 @@ function App() {
           <button className="player-close" onClick={() => setSelected(null)} aria-label="Cerrar reproductor"><Icon name="close" /></button>
           <div className="player">
             <div className="player-screen">
-              <img src={selected.image} alt="" />
-              <div className="player-overlay">
-                <button className="play-button" aria-label="Reproducir"><span /></button>
-              </div>
+              {selected.videoId ? (
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${selected.videoId}?autoplay=1&rel=0`}
+                  title={selected.title}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
+              ) : (
+                <>
+                  <img src={selected.image} alt="" />
+                  <div className="player-overlay">
+                    <button className="play-button" aria-label="Reproducir"><span /></button>
+                  </div>
+                </>
+              )}
             </div>
             <div className="player-details">
               <h2>{selected.title}</h2>
               <p>{selected.views} · {selected.time}</p>
-              <div className="channel-row">
-                <div className="channel-avatar">{selected.avatar}</div>
-                <strong>{selected.channel}</strong>
+              <div className="player-actions">
+                <div className="channel-row">
+                  <div className="channel-avatar">{selected.avatar}</div>
+                  <strong>{selected.channel}</strong>
+                </div>
+                <button className="share-action" onClick={() => shareVideo(selected)}>
+                  <Icon name="share" size={17} /> Compartir
+                </button>
               </div>
+              {selected.videoId && <a className="youtube-link" href={`https://youtu.be/${selected.videoId}`} target="_blank" rel="noreferrer">Abrir en YouTube</a>}
             </div>
           </div>
         </div>
       )}
+      {shareNotice && <div className="share-notice" role="status">{shareNotice}</div>}
     </div>
   )
 }
