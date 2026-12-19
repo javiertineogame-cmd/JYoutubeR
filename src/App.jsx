@@ -49,9 +49,12 @@ const videos = [
   { id: 12, title: 'Video de MrBeast #1', channel: 'MrBeast', views: 'Video de YouTube', time: 'Compartido contigo', duration: 'YouTube', category: 'MrBeast', image: `${import.meta.env.BASE_URL}thumbnails/12.svg`, avatar: 'MB', videoId: '6C-xmYnZ_Rc' },
   { id: 13, title: 'Video de MrBeast #2', channel: 'MrBeast', views: 'Video de YouTube', time: 'Compartido contigo', duration: 'YouTube', category: 'MrBeast', image: `${import.meta.env.BASE_URL}thumbnails/13.svg`, avatar: 'MB', videoId: 'q6fgVVmdpgY' },
   { id: 14, title: 'Video de MrBeast #3', channel: 'MrBeast', views: 'Video de YouTube', time: 'Compartido contigo', duration: 'YouTube', category: 'MrBeast', image: `${import.meta.env.BASE_URL}thumbnails/14.svg`, avatar: 'MB', videoId: 'hUYP14z7zOQ' },
+  { id: 15, title: 'Video de DANOMC #1', channel: 'DANOMC', views: 'Video de YouTube', time: 'Compartido contigo', duration: 'YouTube', category: 'DANOMC', image: `${import.meta.env.BASE_URL}thumbnails/15.svg`, avatar: 'DM', videoId: '_-IMp1n1k9w' },
+  { id: 16, title: 'Video de DANOMC #2', channel: 'DANOMC', views: 'Video de YouTube', time: 'Compartido contigo', duration: 'YouTube', category: 'DANOMC', image: `${import.meta.env.BASE_URL}thumbnails/16.svg`, avatar: 'DM', videoId: '5uP-7j6zAms' },
+  { id: 17, title: 'Video de DANOMC #3', channel: 'DANOMC', views: 'Video de YouTube', time: 'Compartido contigo', duration: 'YouTube', category: 'DANOMC', image: `${import.meta.env.BASE_URL}thumbnails/17.svg`, avatar: 'DM', videoId: 'zmo-mIzBzaU' },
 ]
 
-const categories = ['Todos', 'Herios', 'MrBeast', 'Diseño', 'Viajes', 'Cocina', 'Cine', 'Música', 'Creatividad', 'Libros', 'Documentales']
+const categories = ['Todos', 'DANOMC', 'MrBeast', 'Herios', 'Diseño', 'Viajes', 'Cocina', 'Cine', 'Música', 'Creatividad', 'Libros', 'Documentales']
 
 function App() {
   const [activeCategory, setActiveCategory] = useState('Todos')
